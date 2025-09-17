@@ -1,0 +1,18 @@
+customCommands:
+  - key: C
+    description: 'AI Commit'
+    context: 'files'
+    command: |
+      set -euo pipefail
+      git diff --cached --quiet && echo "No staged changes" && exit 1
+      msg=$(git diff --cached | ai-commit)
+      git commit -m "${msg}"
+  - key: '<c-k>'
+    description: 'AI Commit With @heigame2020/xyx'
+    context: 'files'
+    command: |
+      set -euo pipefail
+      git diff --cached --quiet && echo "No staged changes" && exit 1
+      dirname=$(basename $LAZYGIT_ORIGINAL_CWD)
+      msg=$(git diff --cached | ai-commit)
+      git commit -m "${dirname}: ${msg}"
